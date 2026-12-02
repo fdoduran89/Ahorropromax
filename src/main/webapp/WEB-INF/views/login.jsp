@@ -62,17 +62,24 @@
             <div class="alert-error">${error}</div>
         </c:if>
 
-        <form action="${pageContext.request.contextPath}/login" method="post">
-            <div class="form-group">
-                <label for="username">Cédula / Usuario</label>
-                <input type="text" id="username" name="username" class="form-control" required autofocus placeholder="Ingrese su número de cédula">
-            </div>
-            <div class="form-group">
-                <label for="password">Contraseña</label>
-                <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
-            </div>
-            <button type="submit" class="btn-login">Ingresar al Sistema</button>
-        </form>
+            <form action="${pageContext.request.contextPath}/login" method="post">
+                <div class="form-group">
+                    <label for="username">Cédula / Usuario</label>
+                    <input type="text" id="username" name="username" class="form-control" required autofocus placeholder="Ingrese su número de cédula">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn-login">Ingresar al Sistema</button>
+            </form>
+
+            <br>
+            <a href="${pageContext.request.contextPath}/solicitar-recuperacion" style="display: block; text-align: center; color: #6b7280; text-decoration: none; font-size: 14px;">
+                ¿Olvidó su contraseña?
+            </a>
     </div>
 </body>
 </html>

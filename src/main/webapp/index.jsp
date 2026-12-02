@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%
-    // Verificar si hay una sesión activa (Seguridad)
     if (session.getAttribute("usuarioLogueado") == null) {
         response.sendRedirect(request.getContextPath() + "/login");
         return;
@@ -14,16 +14,22 @@
     
     <div class="menu-grid">
         
-        <!-- Opción solo visible para Directores y SuperAdmin (por lógica de negocio) -->
-        <a href="${pageContext.request.contextPath}/empresa/listar" class="menu-card">
-            <h3>Empresas</h3>
-            <p>Clientes corporativos</p>
-        </a>
-        
-        <a href="${pageContext.request.contextPath}/empleado/listar" class="menu-card">
-            <h3>Empleados</h3>
-            <p>Gestión de personal</p>
-        </a>
+        <c:if test="${sessionScope.usuarioLogueado.rol == 'DIRECTOR' || sessionScope.usuarioLogueado.rol == 'SUPERADMIN'}">
+            <a href="${pageContext.request.contextPath}/empresa/listar" class="menu-card">
+                <h3>Empresas</h3>
+                <p>Clientes corporativos</p>
+            </a>
+            
+            <a href="${pageContext.request.contextPath}/empleado/listar" class="menu-card">
+                <h3>Empleados</h3>
+                <p>Gestión de personal</p>
+            </a>
+
+            <a href="${pageContext.request.contextPath}/asesor/listar" class="menu-card">
+                <h3>Asesores</h3>
+                <p>Gestión de usuarios</p>
+            </a>
+        </c:if>
 
         <a href="${pageContext.request.contextPath}/empleado/carga-masiva" class="menu-card">
             <h3>Carga Masiva</h3>
@@ -35,10 +41,12 @@
             <p>Simulación y amortización</p>
         </a>
 
-        <a href="${pageContext.request.contextPath}/prueba-conexion" class="menu-card">
-            <h3>Prueba BD</h3>
-            <p>Verificar MySQL</p>
-        </a>
+        <c:if test="${sessionScope.usuarioLogueado.rol == 'DIRECTOR' || sessionScope.usuarioLogueado.rol == 'SUPERADMIN'}">
+            <a href="${pageContext.request.contextPath}/prueba-conexion" class="menu-card">
+                <h3>Prueba BD</h3>
+                <p>Verificar MySQL</p>
+            </a>
+        </c:if>
 
     </div>
 </div>

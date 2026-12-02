@@ -17,7 +17,7 @@
         .bbc-header .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; font-size: 14px; transition: color 0.2s; }
         .bbc-header .nav-links a:hover { color: var(--bbc-gold); }
         .container { max-width: 1000px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .btn-gold { background-color: var(--bbc-gold); color: var(--bbc-navy); padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block; transition: background 0.3s; }
+        .btn-gold { background-color: var(--bbc-gold); color: var(--bbc-navy); padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block; transition: background 0.3s; border: none; cursor: pointer; }
         .btn-gold:hover { background-color: #B8972E; }
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--bbc-navy); }
@@ -26,12 +26,15 @@
         .alert-success { background-color: #d1fae5; color: #065f46; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
         .alert-error { background-color: #fee2e2; color: #991b1b; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
         
-        /* Estilos específicos para las tarjetas del Index */
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px; }
         .menu-card { padding: 20px; background: var(--bbc-navy); color: white; border-radius: 8px; text-align: center; border-bottom: 4px solid var(--bbc-gold); transition: transform 0.2s; text-decoration: none; display: block; }
         .menu-card:hover { transform: translateY(-5px); }
         .menu-card h3 { color: var(--bbc-gold); margin: 0 0 5px 0; }
         .menu-card p { margin: 0; font-size: 13px; color: #d1d5db; }
+        
+        .table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .table th { background: var(--bbc-navy); color: white; padding: 10px; text-align: left; }
+        .table td { padding: 10px; border-bottom: 1px solid #e5e7eb; }
     </style>
 </head>
 <body>
@@ -41,20 +44,20 @@
         <nav class="nav-links">
             <a href="${pageContext.request.contextPath}/">Inicio</a>
 
-            <%-- Solo el Director y el SuperAdmin --%>
             <c:if test="${sessionScope.usuarioLogueado.rol == 'DIRECTOR' || sessionScope.usuarioLogueado.rol == 'SUPERADMIN'}">
                 <a href="${pageContext.request.contextPath}/empresa/listar">Empresas</a>
                 <a href="${pageContext.request.contextPath}/empleado/listar">Empleados</a>
+                <a href="${pageContext.request.contextPath}/asesor/listar">Asesores</a>
             </c:if>
 
             <a href="${pageContext.request.contextPath}/empleado/carga-masiva">Carga Masiva</a>
             <a href="${pageContext.request.contextPath}/credito/registrar">Créditos</a>
             
-            <%-- Info del Usuario y Cerrar Sesión --%>
             <c:if test="${not empty sessionScope.usuarioLogueado}">
                 <span style="color: var(--bbc-gold); margin-left: 20px; font-weight: bold; font-size: 12px;">
                     ${sessionScope.usuarioLogueado.rol} - ${sessionScope.usuarioLogueado.username}
                 </span>
+                <a href="${pageContext.request.contextPath}/cambiar-password" style="color: #93c5fd; margin-left: 15px;">Cambiar Clave</a>
                 <a href="${pageContext.request.contextPath}/logout" style="color: #ff6b6b; margin-left: 15px; font-weight: bold;">Cerrar Sesión</a>
             </c:if>
         </nav>

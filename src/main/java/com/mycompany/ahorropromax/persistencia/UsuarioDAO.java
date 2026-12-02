@@ -105,6 +105,18 @@ public class UsuarioDAO {
         }
     }
 
+    public void actualizarPassword(Long idUsuario, String nuevoHash) {
+        String sql = "UPDATE usuario SET password_hash = ? WHERE id = ?";
+        try (Connection cn = ConexionDB.getConexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setString(1, nuevoHash);
+            ps.setLong(2, idUsuario);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error actualizando password: " + e.getMessage(), e);
+        }
+    }
+
     public void eliminar(Long idUsuario) {
         String sql = "DELETE FROM usuario WHERE id = ?";
 
@@ -128,5 +140,21 @@ public class UsuarioDAO {
         u.setRol(Rol.valueOf(rs.getString("rol")));
         u.setActivo(rs.getBoolean("activo"));
         return u;
+    }
+    
+        public String obtenerCorreoPorIdPersona(Long idPersona) {
+        String sql = "SELECT correo FROM persona WHERE id = ?";
+        try (Connection cn = ConexionDB.getConexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setLong(1, idPersona);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("correo");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

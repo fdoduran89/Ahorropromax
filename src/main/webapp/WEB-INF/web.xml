@@ -12,6 +12,7 @@
         <servlet-name>ServletCliente</servlet-name>
         <servlet-class>com.mycompany.ahorropromax.controlador.ServClienteCorporativo</servlet-class>
     </servlet>
+    
     <servlet-mapping>
         <servlet-name>ServletCliente</servlet-name>
         <url-pattern>/empresa/*</url-pattern>
@@ -37,16 +38,6 @@
         <url-pattern>/credito/*</url-pattern>
     </servlet-mapping>
 
-    <!-- Servlet de Prueba -->
-    <servlet>
-        <servlet-name>ServletPrueba</servlet-name>
-        <servlet-class>com.mycompany.ahorropromax.controlador.ServPruebaConexion</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>ServletPrueba</servlet-name>
-        <url-pattern>/prueba-conexion</url-pattern>
-    </servlet-mapping>
-
     <!-- Servlet de Login -->
     <servlet>
         <servlet-name>ServletLogin</servlet-name>
@@ -57,7 +48,7 @@
         <url-pattern>/login</url-pattern>
     </servlet-mapping>
 
-    <!-- Servlet de Logout (Cerrar Sesión) -->
+    <!-- Servlet de Logout -->
     <servlet>
         <servlet-name>ServletLogout</servlet-name>
         <servlet-class>com.mycompany.ahorropromax.controlador.ServLogout</servlet-class>
@@ -67,8 +58,68 @@
         <url-pattern>/logout</url-pattern>
     </servlet-mapping>
 
+    <!-- Servlet de Asesores -->
+    <servlet>
+        <servlet-name>ServletAsesores</servlet-name>
+        <servlet-class>com.mycompany.ahorropromax.controlador.ServAsesores</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServletAsesores</servlet-name>
+        <url-pattern>/asesor/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Cambio de Contraseña -->
+    <servlet>
+        <servlet-name>ServletCambioPassword</servlet-name>
+        <servlet-class>com.mycompany.ahorropromax.controlador.ServCambioPassword</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServletCambioPassword</servlet-name>
+        <url-pattern>/cambiar-password</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Solicitar Recuperación -->
+    <servlet>
+        <servlet-name>ServletSolicitarRecuperacion</servlet-name>
+        <servlet-class>com.mycompany.ahorropromax.controlador.ServSolicitarRecuperacion</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServletSolicitarRecuperacion</servlet-name>
+        <url-pattern>/solicitar-recuperacion</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Restablecer Password -->
+    <servlet>
+        <servlet-name>ServletRestablecerPassword</servlet-name>
+        <servlet-class>com.mycompany.ahorropromax.controlador.ServRestablecerPassword</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServletRestablecerPassword</servlet-name>
+        <url-pattern>/restablecer-password</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Prueba -->
+    <servlet>
+        <servlet-name>ServletPrueba</servlet-name>
+        <servlet-class>com.mycompany.ahorropromax.controlador.ServPruebaConexion</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServletPrueba</servlet-name>
+        <url-pattern>/prueba-conexion</url-pattern>
+    </servlet-mapping>
+
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
+    
+        <!-- Servlet de Carga Masiva -->
+    <servlet>
+        <servlet-name>ServletCargaMasiva</servlet-name>
+        <servlet-class>com.mycompany.ahorropromax.controlador.ServCargaMasiva</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServletCargaMasiva</servlet-name>
+        <url-pattern>/empleado/carga-masiva</url-pattern>
+    </servlet-mapping>
 
 </web-app>

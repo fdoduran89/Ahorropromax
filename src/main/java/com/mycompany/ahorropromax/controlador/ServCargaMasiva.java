@@ -1,30 +1,40 @@
 package com.mycompany.ahorropromax.controlador;
 
 import com.mycompany.ahorropromax.servicios.ResultadoCargaMasiva;
+import com.mycompany.ahorropromax.servicios.ServicioClienteCorporativo;
 import com.mycompany.ahorropromax.servicios.ServicioExcel;
+import com.mycompany.ahorropromax.negocio.ClienteCorporativo;
 
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
+import jakarta.servlet.annotation.MultipartConfig;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
-@WebServlet("/empleado/carga-masiva")
 @MultipartConfig
 public class ServCargaMasiva extends HttpServlet {
 
     private final ServicioExcel servicioExcel = new ServicioExcel();
+    private final ServicioClienteCorporativo servicioEmpresa = new ServicioClienteCorporativo();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Muestra el formulario de subida
-        request.getRequestDispatcher("/WEB-INF/views/empleado/cargaEmpleados.jsp").forward(request, response);
+        try {
+            // Cargar la lista de empresas para el combo
+            List<ClienteCorporativo> empresas = servicioEmpresa.listar();
+            request.setAttribute("empresas", empresas);
+            request.getRequestDispatcher("/WEB-INF/views/empleado/cargaEmpleados.jsp").forward(request, response);
+        } catch (Exception e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Error cargando empresas: " + e.getMessage());
+            request.getRequestDispatcher("/WEB-INF/views/error.jsp").forward(request, response);
+        }
     }
 
     @Override
@@ -32,7 +42,6 @@ public class ServCargaMasiva extends HttpServlet {
             throws ServletException, IOException {
         
         try {
-            // 1. Obtener el ID de la empresa y el archivo
             Long idEmpresa = Long.parseLong(request.getParameter("idEmpresa"));
             Part filePart = request.getPart("archivoExcel");
 
@@ -42,11 +51,8 @@ public class ServCargaMasiva extends HttpServlet {
                 return;
             }
 
-            // 2. Convertir el archivo a InputStream y llamar al servicio
             try (InputStream inputStream = filePart.getInputStream()) {
                 ResultadoCargaMasiva resultado = servicioExcel.cargar(inputStream, idEmpresa);
-                
-                // 3. Poner el resultado en el request para mostrarlo en la JSP
                 request.setAttribute("resultado", resultado);
                 request.getRequestDispatcher("/WEB-INF/views/empleado/resultadoCarga.jsp").forward(request, response);
             }
